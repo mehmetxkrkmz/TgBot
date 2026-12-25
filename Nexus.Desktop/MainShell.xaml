@@ -1,0 +1,57 @@
+<Window x:Class="Nexus.Desktop.MainShell"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Nexus.Desktop"
+        mc:Ignorable="d"
+        Title="NEXUS PC Control" Height="800" Width="1200"
+        WindowState="Maximized"
+        Background="#1e1e2f"
+        Foreground="#e0e0e0">
+
+    <Grid>
+        <!-- Left Navigation Menu -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Grid Grid.Column="0" Background="#25253b">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- App Header -->
+            <Border Grid.Row="0" Background="#1e1e2f" Padding="15" Height="60">
+                <TextBlock Text="NEXUS" FontSize="22" FontWeight="Bold" Foreground="#00d4aa" VerticalAlignment="Center"/>
+                <TextBlock Text="PC Control" FontSize="14" Foreground="#8888ff" VerticalAlignment="Bottom"/>
+            </Border>
+
+            <!-- Navigation Items -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="8">
+                <Button Content="🏠 Dashboard" Click="BtnDashboard_Click" Style="{StaticResource NavButtonStyle}" Tag="dashboard"/>
+                <Button Content="💻 Bilgisayar Yönetimi" Click="BtnComputerManagement_Click" Style="{StaticResource NavButtonStyle}" Tag="computer"/>
+                <Button Content="🎵 Medya Kontrolü" Click="BtnMediaControl_Click" Style="{StaticResource NavButtonStyle}" Tag="media"/>
+                <Button Content="🔊 Ses Kontrolü" Click="BtnSessionControl_Click" Style="{StaticResource NavButtonStyle}" Tag="session"/>
+                <Button Content="📊 Sistem İzleme" Click="BtnSystemMonitor_Click" Style="{StaticResource NavButtonStyle}" Tag="monitor"/>
+                <Button Content="📁 Dosya Yönetimi" Click="BtnFileManagement_Click" Style="{StaticResource NavButtonStyle}" Tag="files"/>
+                <Button Content="⚙️ Windows Ayarları" Click="BtnSettings_Click" Style="{StaticResource NavButtonStyle}" Tag="settings"/>
+                <Button Content="📋 Loglar" Click="BtnLogs_Click" Style="{StaticResource NavButtonStyle}" Tag="logs"/>
+                <Button Content="🤖 Telegram Ayarları" Click="BtnTelegramSettings_Click" Style="{StaticResource NavButtonStyle}" Tag="telegram"/>
+            </StackPanel>
+
+            <!-- Bottom info -->
+            <Border Grid.Row="2" Background="#1e1e2f" Padding="10" Height="40">
+                <TextBlock Text="NEXUS PC Control v1.0" FontSize="10" Foreground="#666688" TextAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1" x:Name="MainContent" Background="#1e1e2f">
+            <!-- Content will be loaded dynamically -->
+        </Grid>
+    </Grid>

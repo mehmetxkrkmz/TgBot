@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Nexus.Modules</AssemblyName>
+    <RootNamespace>Nexus.Modules</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Nexus.Core.csproj" />
+    <ProjectReference Include="..\Infrastructure\Nexus.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

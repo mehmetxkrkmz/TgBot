@@ -1,0 +1,239 @@
+<UserControl x:Class="Nexus.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="#1A1A2E">
+
+    <UserControl.Resources>
+        <!-- Resource dictionaries from main shell -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Nexus.Desktop;Component/Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="{StaticResource ContainerPadding}"
+                Background="#161622" CornerRadius="16">
+            <StackPanel>
+                <TextBlock Text="Genel Bakış"
+                           FontSize="{StaticResource FontSize.XXXLarge}"
+                           FontWeight="ExtraBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                <TextBlock Text="Sistem performansı ve hızlı işlemler"
+                           FontSize="{StaticResource FontSize.Medium}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      Margin="{StaticResource SectionMargin}">
+
+            <Grid>
+
+                <!-- System Stats Row -->
+                <UniformGrid Columns="3" Rows="1" Margin="0,0,0,24"
+                             Background="Transparent">
+
+                    <!-- CPU Card -->
+                    <Border Style="{StaticResource DashboardStatStyle}"
+                            Background="#1A1A2E" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="İŞLEMCI"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock x:Name="CpuUsage"
+                                       Text="%0"
+                                       FontSize="{StaticResource FontSize.XXXLarge}"
+                                       FontWeight="ExtraBold"
+                                       Foreground="{StaticResource AccentPrimaryBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="CPU Kullanımı"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <!-- Animated bar -->
+                            <Border Height="6" Margin="0,8,0,0" Background="#323240"
+                                    CornerRadius="3">
+                                <Border x:Name="CpuBar" Height="6" Width="0" Background="{StaticResource AccentPrimaryBrush}"
+                                        CornerRadius="3"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Memory Card -->
+                    <Border Style="{StaticResource DashboardStatStyle}"
+                            Background="#1A1A2E" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="BELLEK"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock x:Name="RamUsage"
+                                       Text="%0"
+                                       FontSize="{StaticResource FontSize.XXXLarge}"
+                                       FontWeight="ExtraBold"
+                                       Foreground="{StaticResource AccentSuccessBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="RAM Kullanımı"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <!-- Animated bar -->
+                            <Border Height="6" Margin="0,8,0,0" Background="#323240"
+                                    CornerRadius="3">
+                                <Border x:Name="MemBar" Height="6" Width="0" Background="{StaticResource AccentSuccessBrush}"
+                                        CornerRadius="3"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Disk Card -->
+                    <Border Style="{StaticResource DashboardStatStyle}"
+                            Background="#1A1A2E" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="DISK"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock x:Name="DiskUsage"
+                                       Text="%0"
+                                       FontSize="{StaticResource FontSize.XXXLarge}"
+                                       FontWeight="ExtraBold"
+                                       Foreground="{StaticResource AccentWarningBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="Disk Kullanımı"
+                                       FontSize="{StaticResource FontSize.Small}"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <!-- Animated bar -->
+                            <Border Height="6" Margin="0,8,0,0" Background="#323240"
+                                    CornerRadius="3">
+                                <Border x:Name="DiskBar" Height="6" Width="0" Background="{StaticResource AccentWarningBrush}"
+                                        CornerRadius="3"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Quick Actions -->
+                <Border Background="#161622"
+                        CornerRadius="16"
+                        Padding="{StaticResource ContainerPadding}"
+                        Margin="0,0,0,24">
+
+                    <StackPanel>
+                        <TextBlock Text="Hızlı İşlemler"
+                                   FontSize="{StaticResource FontSize.Medium}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   Margin="0,0,0,16"/>
+
+                        <UniformGrid Columns="4" Margin="0,-8,0,0">
+                            <!-- Lock Button -->
+                            <Border Background="#2A2E40" CornerRadius="10"
+                                    Padding="8"
+                                    Height="52" Width="60" VerticalAlignment="Center">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="🔒"
+                                               FontSize="{StaticResource FontSize.XLarge}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,0,4,0"/>
+                                    <TextBlock Text="Kilitle"
+                                               FontSize="{StaticResource FontSize.XSmall}"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               TextAlignment="Center"
+                                               VerticalAlignment="Bottom"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Unlock/Status -->
+                            <Border Background="#2A2E40" CornerRadius="10"
+                                    Padding="8"
+                                    Height="52" Width="60" VerticalAlignment="Center"
+                                    Margin="8,0,0,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="📊"
+                                               FontSize="{StaticResource FontSize.XLarge}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,0,4,0"/>
+                                    <TextBlock Text="Durum"
+                                               FontSize="{StaticResource FontSize.XSmall}"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               TextAlignment="Center"
+                                               VerticalAlignment="Bottom"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Media -->
+                            <Border Background="#2A2E40" CornerRadius="10"
+                                    Padding="8"
+                                    Height="52" Width="60" VerticalAlignment="Center"
+                                    Margin="8,0,0,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="♫"
+                                               FontSize="{StaticResource FontSize.XLarge}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,0,4,0"/>
+                                    <TextBlock Text="Medya"
+                                               FontSize="{StaticResource FontSize.XSmall}"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               TextAlignment="Center"
+                                               VerticalAlignment="Bottom"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Refresh -->
+                            <Border Background="#2A2E40" CornerRadius="10"
+                                    Padding="8"
+                                    Height="52" Width="60" VerticalAlignment="Center"
+                                    Margin="8,0,0,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="⟳"
+                                               FontSize="{StaticResource FontSize.XLarge}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,0,4,0"/>
+                                    <TextBlock Text="Yenile"
+                                               FontSize="{StaticResource FontSize.XSmall}"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               TextAlignment="Center"
+                                               VerticalAlignment="Bottom"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status Log -->
+                <Border Background="#161622"
+                        CornerRadius="16"
+                        Padding="{StaticResource ContainerPadding}">
+
+                    <StackPanel>
+                        <TextBlock Text="Sistem Durumu"
+                                   FontSize="{StaticResource FontSize.Small}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,0,0,12"/>
+
+                        <TextBlock x:Name="StatusText"
+                                   Text="Sistem verileri güncelleniyor"
+                                   FontSize="{StaticResource FontSize.Normal}"
+                                   Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
